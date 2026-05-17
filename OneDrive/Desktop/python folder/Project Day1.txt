@@ -1,0 +1,20 @@
+Project Day:1
+-------------
+a)project topic with requirement:-
+  i)documentation creation.
+  ii)defining module.
+    - clarifying number of screen based on module .
+    - defining number of fields on each screen in each screen .
+NOTE: until requirement is not completed design or development will not start 
+b) Design
+   SDD(software detailed design)
+      table(hoe many column will there) ,stored procedure(how many I/O parameter will there).
+
+
+
+Three tier Architecture
+.aspx.cs(communicate with BAL)
+BAL(business access layer)will communicate to DAL 
+DAL(data access layer)DAL will communicate to database (by calling stored procedure or execute query)
+
+	

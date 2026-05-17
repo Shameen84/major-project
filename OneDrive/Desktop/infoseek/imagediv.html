@@ -1,0 +1,252 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image div </title>
+    <style>
+        .box{
+            width: 800px;
+            height: 800px;
+            background-color: gray;
+            border: 1px solid black;
+                margin: auto;
+                display: flex;
+                padding: 20px;
+                margin: auto;
+                
+        }
+       
+        .box1
+        {
+            width: 400px;
+            height: 400px;
+            background-color: green;
+            /* background-image: url('image/google.jpg');
+            background-size: cover; */
+        }
+        .b1{
+            width: 200px;
+            height: 400px;
+            background-color: red;
+        }
+        
+        .box2
+        {
+            width: 400px;
+            height: 400px;
+            background-color: yellow;
+            
+        }
+
+        .right{
+            width: 400px;
+            height: 800px;
+            background-color: skyblue;
+            
+        }
+        .box3
+        {
+            width: 400px;
+            height: 400px;
+            background-color: pink;
+            
+        }
+        .box4
+        {
+            width: 400px;
+            height: 400px;
+            background-color: blue;
+            
+        }
+        .left1
+        {
+            width: 400px;
+            height: 400px;
+            background-color: orange;
+            
+        }   
+        .right1
+        {
+            width: 400px;
+            height: 400px;
+            background-color: purple;
+            
+        }
+        .b3{
+            width: 200px;
+            height: 150px;
+            background-color:rgb(34, 67, 173);
+        }
+        .b4{
+            width: 200px;
+            height: 250px;
+            background-color: black;
+        }
+        .b5{
+            width: 200px;
+            height: 200px;
+            background-color: brown;
+        }  
+        .b6{
+            width: 200px;
+            height: 200px;
+            background-color: white;
+        }
+        .img{
+            width: 200px;
+            height: 200px;
+        }
+        </style>
+</head>
+<body>
+    <div class="box">
+        
+<div class="left">
+    <div class="box1" style="background-image: url('image/google.jpg');"></div>
+    <div class="box2">
+        <div class="b1"></div>
+        <div class="b2"></div>
+    </div>
+</div>
+<div class="right">
+    <div class="left1">
+        <div class="b3"></div>
+        <div class="b4"></div>
+    </div>
+    <div class="right1">
+        <div class="b5"></div>
+        <div class="b6"></div>
+    </div>
+    </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Cards Layout</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eee;
+}
+
+.container {
+    width: 1100px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 15px;
+}
+
+/* Card Base */
+.card {
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Different Sizes */
+.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.tall {
+    grid-row: span 2;
+}
+
+/* Colors */
+.red { background: #d64b3b; }
+.blue { background: #4285f4; }
+.green { background: #34a853; }
+.yellow { background: #fbbc05; color: black; }
+.orange { background: #f57c00; }
+.dark { background: #333; }
+.lightblue { background: #5dade2; }
+
+/* Image/Icon */
+.card img {
+    width: 60px;
+    align-self: center;
+}
+
+/* Text */
+.card h3 {
+    margin: 0;
+}
+
+.card p {
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Big Card -->
+    <div class="card large lightblue">
+        <h2>Get more out of Google</h2>
+        <p>Use Google services like Gmail, Maps, and YouTube.</p>
+    </div>
+
+    <!-- Small Cards -->
+    <div class="card blue">
+        <img src="https://img.icons8.com/color/96/gmail.png">
+        <h3>Gmail</h3>
+    </div>
+
+    <div class="card yellow tall">
+        <img src="https://img.icons8.com/color/96/google-maps.png">
+        <h3>Maps</h3>
+    </div>
+
+    <div class="card red">
+        <img src="https://img.icons8.com/color/96/blogger.png">
+        <h3>Blogger</h3>
+    </div>
+
+    <div class="card orange">
+        <img src="https://img.icons8.com/color/96/chrome.png">
+        <h3>Chrome</h3>
+    </div>
+
+    <div class="card green">
+        <img src="https://img.icons8.com/color/96/news.png">
+        <h3>News</h3>
+    </div>
+
+    <div class="card blue">
+        <img src="https://img.icons8.com/color/96/search.png">
+        <h3>Search</h3>
+    </div>
+
+    <div class="card green">
+        <img src="https://img.icons8.com/color/96/android-os.png">
+        <h3>Android</h3>
+    </div>
+
+    <div class="card yellow">
+        <img src="https://img.icons8.com/color/96/headphones.png">
+        <h3>Music</h3>
+    </div>
+
+    <div class="card dark">
+        <img src="https://img.icons8.com/color/96/youtube-play.png">
+        <h3>YouTube</h3>
+    </div>
+
+</div>
+
+</body>
+</html>

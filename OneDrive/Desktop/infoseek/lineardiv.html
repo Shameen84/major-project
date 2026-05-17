@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>linear div - Fixed</title>
+
+<style>
+body {
+    margin: 20px auto; /* Thoda margin taaki chipka hua na lage */
+    font-family: Arial, sans-serif;
+    height: 800px;
+    width: 1200px;
+    border: 1px solid black;
+}
+
+.container {
+    display: flex;
+    justify-content: center;   
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;  
+}
+
+/* Sabhi bade boxes (1,2,3,4) ke liye ek common width */
+/* 1200px total width hai, 20px gap hai, isliye (1200 - 20) / 2 = 590px max */
+.box1, .box2, .box3, .box4 {
+    width: 580px; /* Thodi jagah safety ke liye chhodi hai */
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box1 { background-color: red; }
+.box2 { background-color: blue; }
+.box3 { background-color: yellow; }
+.box4 { background-color: orange; }
+
+/* Andar wale chote boxes */
+.b1, .b2, .b3, .b4 {
+    width: 200px;
+    height: 200px;
+}
+
+.b1 { background-color: rgb(77, 201, 77); }
+.b2 { background-color: rgb(7, 114, 107); }
+.b3, .b4 { background-color: rgb(25, 14, 90); }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="box1">
+        <div class="b1"></div>
+    </div>
+    <div class="box2">
+        <div class="b2"></div>
+    </div>
+    <div class="box3">
+        <div class="b3"></div>
+    </div>
+    <div class="box4">
+        <div class="b4"></div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+create database college
+
+select * from tblcountry
+
+select * from tblstate
+
+select * from tblcity
+select * from tblcourse
+
+
+--Master table
+create table tblcourse
+(
+id int identity(1,1) primary key not null,
+course_name varchar(100),
+create_date datetime,
+modified_date datetime,
+Is_deleted bit default 0
+)
+
+select * from tblcountry
+create table tblcountry
+(
+id int identity(1,1) primary key not null,
+country_name varchar(100),
+create_date datetime,
+modified_date datetime,
+Is_deleted bit default 0
+)
+
+insert into tblcountry (country_name,create_date,modified_date,Is_deleted) values('India',getdate(),getdate(),0)
+insert into tblcountry (country_name,create_date,modified_date,Is_deleted) values('America',getdate(),getdate(),0)
+insert into tblcountry (country_name,create_date,modified_date,Is_deleted) values('UK',getdate(),getdate(),0)
+insert into tblcountry (country_name,create_date,modified_date,Is_deleted) values('Pakistan',getdate(),getdate(),0)
+
+insert into tblcountry (country_name,create_date,modified_date,Is_deleted) values('Bangladesh',getdate(),getdate(),0)
+
+insert into tblcountry (country_name,create_date,modified_date,Is_deleted) values('Japan',getdate(),getdate(),0)
+
+insert into tblcountry (country_name,create_date,modified_date,Is_deleted) values('chaina',getdate(),getdate(),0)
+
+
+
+create table tblstate
+(
+id int identity(1,1) primary key not null,
+country_id int foreign key references tblcountry(id),
+state_name varchar(100),
+create_date datetime,
+modified_date datetime,
+Is_deleted bit default 0
+)
+
+-- select all records from state table
+ select * from tblstate
+ -- insert data in state table
+insert into tblstate (country_id,state_name,create_date,modified_date,Is_deleted) values(1,'Uttar Predesh',getdate(),getdate(),0)
+insert into tblstate (country_id,state_name,create_date,modified_date,Is_deleted) values(1,'Bihar',getdate(),getdate(),0)
+insert into tblstate (country_id,state_name,create_date,modified_date,Is_deleted) values(1,'Madhya Pradesh',getdate(),getdate(),0)
+insert into tblstate (country_id,state_name,create_date,modified_date,Is_deleted) values(1,'Rajsthan',getdate(),getdate(),0)	
+insert into tblstate (country_id,state_name,create_date,modified_date,Is_deleted) values(1,'Delhi',getdate(),getdate(),0)
+insert into tblstate (country_id,state_name,create_date,modified_date,Is_deleted) values(1,'Karnatka',getdate(),getdate(),0)
+insert into tblstate (country_id,state_name,create_date,modified_date,Is_deleted) values(1,'Tamilnadu',getdate(),getdate(),0)
+
+
+create table tblcity
+(
+id int identity(1,1) primary key not null,
+country_id int foreign key references tblcountry(id),
+state_id int foreign key references tblstate(id),
+city_name varchar(100),
+create_date datetime,
+modified_date datetime,
+Is_deleted bit default 0
+)
+
+insert into tblcity (country_id,state_id,city_name,create_date,modified_date,Is_deleted) values(1,1,'GONDA',getdate(),getdate(),0)
+insert into tblcity (country_id,state_id,city_name,create_date,modified_date,Is_deleted) values(1,1,'BALRAMPUR',getdate(),getdate(),0)
+insert into tblcity (country_id,state_id,city_name,create_date,modified_date,Is_deleted) values(1,1,'BAHRAICH',getdate(),getdate(),0)
+insert into tblcity (country_id,state_id,city_name,create_date,modified_date,Is_deleted) values(1,1,'SRAWASTI',getdate(),getdate(),0)	
+insert into tblcity (country_id,state_id,city_name,create_date,modified_date,Is_deleted) values(1,1,'LUCKNOW',getdate(),getdate(),0)
+insert into tblcity (country_id,state_id,city_name,create_date,modified_date,Is_deleted) values(1,1,'BARABANKI',getdate(),getdate(),0)
+insert into tblcity (country_id,state_id,city_name,create_date,modified_date,Is_deleted) values(1,1,'MORADABAD',getdate(),getdate(),0)
+
+--Get data of Country, state and city
+select c.country_name,s.state_name,cty.city_name from tblcountry AS c
+INNER JOIN tblstate AS s ON c.id=s.country_id
+INNER JOIN tblcity AS cty ON cty.country_id=c.id AND cty.state_id=s.id
+
+create table tblRegistration
+(
+
+registration_id int identity(1,1) primary key,
+course_id int foreign key references tblcourse(id),
+country_id int foreign key references tblcountry(id),
+state_id int foreign key references tblstate(id),
+city_id int foreign key references tblcity(id),
+first_name varchar(50),
+last_name varchar(50),
+address varchar(200),
+contact varchar(10),
+gender varchar(20),
+dob datetime,
+create_date datetime,
+update_date datetime,
+
+)

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #121212;
+      color: #fff;
+    }
+    .player {
+      background: #1db954;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      width: 300px;
+    }
+    button {
+      background: #fff;
+      border: none;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .progress {
+      width: 100%;
+      height: 5px;
+      background: #333;
+      border-radius: 5px;
+      margin: 15px 0;
+    }
+    .progress-filled {
+      height: 5px;
+      width: 0%;
+      background: #fff;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="player">
+    <h2 id="title">Song Title</h2>
+    <audio id="audio"></audio>
+
+    <div class="progress" onclick="setProgress(event)">
+      <div class="progress-filled" id="progress"></div>
+    </div>
+
+    <button onclick="prevSong()">⏮️</button>
+    <button onclick="playPause()" id="playBtn">▶️</button>
+    <button onclick="nextSong()">⏭️</button>
+  </div>
+
+  <script>
+    const songs = [
+      { title: "Song 1", file: "song1.mp3" },
+      { title: "Song 2", file: "song2.mp3" },
+      { title: "Song 3", file: "song3.mp3" }
+    ];
+
+    let songIndex = 0;
+    const audio = document.getElementById("audio");
+    const title = document.getElementById("title");
+    const playBtn = document.getElementById("playBtn");
+    const progress = document.getElementById("progress");
+
+    function loadSong(song) {
+      title.innerText = song.title;
+      audio.src = song.file;
+    }
+
+    function playSong() {
+      audio.play();
+      playBtn.innerText = "⏸️";
+    }
+
+    function pauseSong() {
+      audio.pause();
+      playBtn.innerText = "▶️";
+    }
+
+    function playPause() {
+      if (audio.paused) {
+        playSong();
+      } else {
+        pauseSong();
+      }
+    }
+
+    function prevSong() {
+      songIndex = (songIndex - 1 + songs.length) % songs.length;
+      loadSong(songs[songIndex]);
+      playSong();
+    }
+
+    function nextSong() {
+      songIndex = (songIndex + 1) % songs.length;
+      loadSong(songs[songIndex]);
+      playSong();
+    }
+
+    // Update progress bar
+    audio.addEventListener("timeupdate", () => {
+      const progressPercent = (audio.currentTime / audio.duration) * 100;
+      progress.style.width = progressPercent + "%";
+    });
+
+    // Seek song
+    function setProgress(e) {
+      const width = e.currentTarget.clientWidth;
+      const clickX = e.offsetX;
+      const duration = audio.duration;
+      audio.currentTime = (clickX / width) * duration;
+    }
+
+    // Load first song
+    loadSong(songs[songIndex]);
+  </script>
+
+</body>
+</html>

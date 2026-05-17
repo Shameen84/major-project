@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Cards Layout</title>
+
+<style>
+body {
+    margin: auto;
+    font-family: Arial, sans-serif;
+    height: 700px;
+    width: 1200px;
+    border: 1px solid black;
+    padding: 20px;
+}
+.hover-effect:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.container {
+    width: 1100px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 15px;
+}
+
+
+.card {
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.tall {
+    grid-row: span 2;
+}
+
+
+.red { background: #d64b3b; }
+.blue { background: #4285f4; }
+.green { background: #34a853; }
+.yellow { background: #fbbc05; color: black; }
+.orange { background: #f57c00; }
+.dark { background: #333; }
+.lightblue { background: #5dade2; }
+
+
+.card img {
+    width: 60px;
+    align-self: center;
+}
+
+.card h3 {
+    margin: 0;
+}
+
+.card p {
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+   
+    <div class="card large lightblue">
+        <h2>Get more out of Google.</h2>
+        <p>Use Google services like Gmail, Maps, and YouTube. for your easyness on your daily life routine </p>
+    </div>
+
+    <div class="card blue">
+        <img src="https://img.icons8.com/color/96/gmail.png">
+        <h3>Gmail</h3>
+        <p>Send and receive emails seamlessly.</p>
+    </div>
+
+    <div class="card yellow tall">
+        <img src="https://img.icons8.com/color/96/google-maps.png">
+        <h3>Maps</h3>
+        <p>Find directions and explore places with Google Maps.</p> 
+    </div>
+
+    <div class="card red">
+        <img src="https://img.icons8.com/color/96/blogger.png">
+        <h3>Blogger</h3>
+        <p>Create and share your thoughts with the world.</p>
+    </div>
+
+    <div class="card orange">
+        <img src="https://img.icons8.com/color/96/chrome.png">
+        <h3>Chrome</h3>
+        <p>Experience the web with the fast and secure browser.</p>
+    </div>
+
+    <div class="card green">
+        <img src="https://img.icons8.com/color/96/news.png">
+        <h3>News</h3>
+        <p>Stay updated with the latest news from around the world.</p>
+    </div>
+
+    <div class="card blue">
+        <img src="https://img.icons8.com/color/96/search.png">
+        <h3>Search</h3>
+        <p>Find information quickly and easily with Google Search.</p>  
+    </div>
+
+    <div class="card green">
+        <img src="https://img.icons8.com/color/96/android-os.png">
+        <h3>Android</h3>
+        <p>Discover the power of Android on your mobile devices.</p>
+    </div>
+</div>
+
+</body>
+</html>

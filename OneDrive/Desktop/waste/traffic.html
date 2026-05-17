@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Traffic Light Simulator</title>
+<style>
+  :root{
+    --dark:#222;
+    --case-bg:#111;
+    --glass:#0b0b0b;
+    --red-on:#ff3b30;
+    --amber-on:#ffcc00;
+    --green-on:#34c759;
+    --off:#2b2b2b;
+    --shadow: 0 6px 18px rgba(0,0,0,0.5);
+    --radius: 18px;
+    --size: 120px;
+  }
+
+  body{
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#0f1724 0%, #071026 100%);
+    color: #e6eef8;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    gap:28px;
+  }
+
+  .container{
+    display:flex;
+    gap:28px;
+    align-items:center;
+    flex-direction:column;
+  }
+
+  .traffic{
+    width: calc(var(--size) * 0.9);
+    background: linear-gradient(#1b1b1b, #0d0d0d);
+    padding:18px;
+    border-radius:16px;
+    box-shadow: var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .body{
+    background:var(--case-bg);
+    border-radius:12px;
+    padding:18px;
+    box-shadow: inset 0 -8px 24px rgba(0,0,0,0.6);
+  }
+
+  .lamp{
+    width: var(--size);
+    display:flex;
+    gap:14px;
+    flex-direction:column;
+    align-items:center;
+    padding:12px;
+    border-radius:12px;
+    background: linear-gradient(#0c0c0c, #121212);
+  }
+
+  .bulb{
+    width: var(--size);
+    max-width: 160px;
+    height: calc(var(--size) * 0.55);
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.04), transparent 10%),
+                var(--off);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.6), inset 0 -6px 18px rgba(0,0,0,0.6);
+    transition: background 350ms ease, filter 350ms ease;
+    position:relative;
+  }
+
+  .bulb .gloss{
+    position:absolute;
+    top:6%;
+    left:8%;
+    width:60%;
+    height:60%;
+    border-radius:50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+    pointer-events:none;
+    mix-blend-mode: overlay;
+  }
+
+  .bulb.off{ filter: grayscale(40%); opacity:0.65; }
+
+  .bulb.red.on{ background: linear-gradient(180deg, rgba(255,75,75,0.95), rgba(200,30,30,0.95)); box-shadow: 0 8px 30px rgba(255,60,60,0.18); }
+  .bulb.amber.on{ background: linear-gradient(180deg, rgba(255,220,120,0.98), rgba(240,180,30,0.98)); box-shadow: 0 8px 30px rgba(255,200,80,0.12); }
+  .bulb.green.on{ background: linear-gradient(180deg, rgba(120,255,160,0.95), rgba(30,200,90,0.95)); box-shadow: 0 8px 30px rgba(90,230,140,0.14); }
+
+  .controls{
+    display:flex;
+    gap:10px;
+    flex-direction:column;
+    align-items:stretch;
+    width:320px;
+    max-width:84vw;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    padding:14px;
+    border-radius:12px;
+    box-shadow: var(--shadow);
+  }
+
+  .row{ display:flex; gap:8px; align-items:center; justify-content:space-between; }
+  button{
+    background:#0f1724;
+    border:1px solid rgba(255,255,255,0.06);
+    color:inherit;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    transition: transform 120ms ease, background 120ms;
+  }
+  button:hover{ transform: translateY(-2px); }
+  button.primary{
+    background: linear-gradient(90deg,#0ea5a9,#4f46e5);
+    color:white;
+    border:none;
+  }
+
+  label{ font-size:13px; opacity:0.9; }
+
+  input[type="number"]{
+    width:78px;
+    padding:6px 8px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    color:inherit;
+  }
+
+  small.note{ font-size:12px; opacity:0.75; }
+
+  footer{ font-size:12px; opacity:0.65; margin-top:10px; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="container" role="region" aria-label="Traffic light simulator">
+    <div class="traffic" aria-hidden="false">
+      <div class="body" id="traffic-body">
+        <div class="lamp" role="group" aria-label="Traffic lights">
+          <div id="red" class="bulb red off" role="img" aria-label="Red light">
+            <div class="gloss"></div>
+          </div>
+          <div id="amber" class="bulb amber off" role="img" aria-label="Amber/Yellow light">
+            <div class="gloss"></div>
+          </div>
+          <div id="green" class="bulb green off" role=

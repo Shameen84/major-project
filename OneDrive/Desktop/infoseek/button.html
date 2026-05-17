@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button</title>
+    <style>
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+         body {
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+        }
+        .main-container {
+            width: 850px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px; 
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        a {
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+       
+        .nav-black {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+        }
+        .nav-black a {
+            padding: 0 25px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ddd;
+            border-right: 1px solid #444;
+        }
+        .nav-black a:last-child {
+            border-right: none;
+        }
+             .nav-orange {
+            background-color: #f57c00;
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+        }
+        .nav-orange a {
+            padding: 0 25px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            border-right: 1px solid #ffcc80;
+        }
+        .nav-orange a:last-child {
+            border-right: none;
+        }
+        
+        .nav-green {        
+            background-color: #34a853;
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+        }
+        .nav-green a {
+            padding: 0 25px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            border-right: 1px solid #81c784;
+        }       
+        .nav-green a:last-child {
+            border-right: none;
+        }
+       
+        .blue-nav-container {           
+            background-color: #4285f4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }           
+        .blue-nav-container a {
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .avatar-circle img {
+            width: 24px;
+            height: 24px;
+        }
+
+.nav-black a:last-child {
+            border-right: none;
+        }
+
+        .nav-orange {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-orange a {
+            background-color: #f3944d; 
+            flex: 1;
+            text-align: center;
+            padding: 18px 0;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+       
+        .nav-green {
+            display: flex;
+            gap: 6px;
+        }
+
+
+        .nav-green a {
+            background-color: #4dbd62; 
+            flex: 1;
+            text-align: center;
+            padding: 14px 0;
+            border-radius: 4px;
+            font-size: 16px;
+            border-bottom: 3px solid #3e9e50; 
+        }
+      
+        .blue-nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .blue-side {
+            background-color: #8faadc;
+            height: 45px;
+            flex: 1;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+        .left-side { border-radius: 30px 0 0 30px; }
+        .right-side { border-radius: 0 30px 30px 0; }           
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background-color: #8faadc;          
+            display: flex;
+            justify-content: center;    
+            align-items: center;
+            border: 6px solid white;
+            border-radius: 50%; 
+        }
+
+    </style>
+</head>
+<body>
+<div class="main-container">
+   <nav class="nav-black">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+        <a href="#">Read our page</a>
+
+    </nav>
+
+    <nav class="nav-orange">
+        <a href="#">help</a>
+        <a href="#">chat</a>
+        <a href="#">prioject</a>
+        <a href="#">Todo-list</a>
+
+   </nav>
+   <nav class="nav-green">
+        <a href="#">Green Menu</a>
+        <a href="#">student</a>
+        <a href="#">property</a>
+        <a href="#">Green </a>
+
+   </nav>
+</div>
+</body>
+</html>

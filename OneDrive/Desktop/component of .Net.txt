@@ -1,0 +1,76 @@
+component of .Net
+a)CLR(common language runtime)
+b) Common framework class library
+c) common type specification 
+d) common type system
+e) metadata and assembly
+f) windows form
+g)ASp .Net and Asp .Net AJAX
+h)ADO.NET (database operation)
+        operation of ADo
+        i)insert 
+	ii)update 
+	iii)delete
+	iv)select
+i) windows workflow foundation (WF)
+j) windows comm. foundation(wCF)
+web services(automatic )run
+k) Linq (language integrated query)
+	features
+	1)secure()
+	2)hardcoded query
+	3)stored procedure
+	4)function(sql m koi return type nhi hota h )(only input parameter )
+get data from database
+	searching
+ 	sorting
+	grouping
+	average
+	max.
+	min.
+=>life cycle of ASP .NET
+1)Initialization
+2)Instances of control value
+3)Restoration and maintenance state
+4)Execution of event handler
+5)page rendering
+
+      Event handling 
+private void Eventname(object sender, Event e)
+{
+
+}
+page and control event
+1)data binding (grid view, view list, repeater)
+2)Dispose (variable , list)
+3)Error (page)
+[Error_filter]
+public classname
+{
+
+}
+Middleware
+global.asax class Register
+4)Init(initilization) int, float, list, gridview, textbox.
+5) Load (while application start)
+6) Pre Render(pre render) calling just before converting ASP .net server control to html control
+7) unload()
+8)Button click event (Manual)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

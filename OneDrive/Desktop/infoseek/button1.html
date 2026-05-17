@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Menu Assignment</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- General Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .main-container {
+            width: 850px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px; /* Sab menus ke beech ki doori */
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        /* --- 1. Black Menu --- */
+        .nav-black {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+        }
+        .nav-black a {
+            padding: 0 25px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ddd;
+            border-right: 1px solid #444;
+        }
+        .nav-black a:last-child {
+            border-right: none;
+        }
+
+        /* --- 2. Orange Menu --- */
+        .nav-orange {
+            display: flex;
+            gap: 8px;
+        }
+        .nav-orange a {
+            background-color: #f3944d; /* Image match orange */
+            flex: 1;
+            text-align: center;
+            padding: 18px 0;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- 3. Green Menu --- */
+        .nav-green {
+            display: flex;
+            gap: 6px;
+        }
+        .nav-green a {
+            background-color: #4dbd62; /* Image match green */
+            flex: 1;
+            text-align: center;
+            padding: 14px 0;
+            border-radius: 4px;
+            font-size: 16px;
+            border-bottom: 3px solid #3e9e50; /* Subtle shadow look */
+        }
+
+        /* --- 4. Blue Menu with Avatar --- */
+        .blue-nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .blue-side {
+            background-color: #8faadc;
+            height: 45px;
+            flex: 1;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .left-side { border-radius: 30px 0 0 30px; }
+        .right-side { border-radius: 0 30px 30px 0; }
+
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background-color: #8faadc;
+            border: 6px solid white;
+            border-radius: 50%;
+            margin: 0 -10px; /* Overlap effect */
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* Person positioning */
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .avatar-circle img {
+            width: 80%;
+            height: auto;
+        }
+
+        .cursive-font {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <nav class="nav-black">
+            <a href="#">HOME</a>
+            <a href="#">COMPANY</a>
+            <a href="#">NEWS</a>
+            <a href="#">PACKAGES</a>
+            <a href="#">CONTACT</a>
+            <a href="#">SEARCH</a>
+        </nav>
+
+        <nav class="nav-orange">
+            <a href="#">HOME</a>
+            <a href="#">ABOUT US</a>
+            <a href="#">CONTACT US</a>
+            <a href="#">BLOG</a>
+        </nav>
+
+        <nav class="nav-green">
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Products</a>
+            <a href="#">News</a>
+            <a href="#">Company</a>
+        </nav>
+
+        <div class="blue-nav-container">
+            <div class="blue-side left-side">
+                <a href="#" class="cursive-font">Home</a>
+                <a href="#" class="cursive-font">About Us</a>
+            </div>
+            
+            <div class="avatar-circle">
+                <img src="https://cdn-icons-png.flaticon.com/512/4086/4086679.png" alt="User">
+            </div>
+
+            <div class="blue-side right-side">
+                <a href="#" class="cursive-font">Services</a>
+                <a href="#" class="cursive-font">Reach Us</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

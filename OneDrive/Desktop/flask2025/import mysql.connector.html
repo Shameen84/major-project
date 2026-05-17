@@ -1,0 +1,28 @@
+import mysql.connector
+from sql_connection import get_sql_connection
+
+def get_all_product():
+    # --- Connection create karna ---
+    cnx = get_sql_connection()   # <-- function call yahan hona chahiye
+    cursor = cnx.cursor()
+
+    query = ("SELECT * FROM gs.product")
+    cursor.execute(query)
+
+    response = []
+    for (product_id, price_per_unit, name, um_id, um_name) in cursor:
+        print(product_id, price_per_unit, name, um_id, um_name)
+        response.append({
+            'product_id': product_id,
+            'price_per_unit': price_per_unit,
+            'name': name,
+            'um_id': um_id,
+            'um_name': um_name
+        })
+
+    cnx.close()
+    return response
+
+# --- Entry point of program ---
+if __name__ == "__main__":
+    print(get_all_product())
