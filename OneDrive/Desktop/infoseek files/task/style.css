@@ -1,0 +1,243 @@
+@media screen and (min-width: 320px) and (max-width: 480px)
+{
+
+.nav{
+    display: none  !important;
+}
+
+.data h1 {
+    text-align: center;
+    font-size: 34px;
+}
+
+.part {
+ 
+    flex-direction: column;
+}
+
+p {
+    font-size: 15px;
+   
+}
+
+.box {
+    
+    flex-direction: column;
+}
+
+
+
+.image {
+    padding: 30px;
+   
+    
+}
+.map {
+    height: 35px;
+    width: 35px;
+    
+}
+
+.topr {
+    width: 100% !important;
+   padding-right: 35px;
+   
+}
+
+.topp {
+    border-radius: 20px 20px 0px 0px;
+    
+}
+.topp {
+    gap: 39px !important;
+    
+}
+.txt {
+    font-size: 16px;
+    line-height: 27px;
+    color: #606060;
+    font-weight: 400;
+    font-style: italic;
+    font-family: "Lato";
+}
+.txt {
+    font-size: 15px;
+    line-height: 25px;
+   
+}
+
+.card, .bottom {
+  
+    border-radius: 20px;
+}
+
+.topl {
+   
+    padding-left: 30px;
+}
+i.fa-solid.fa-angle-left {
+    display: none !important;
+}
+i.fa-solid.fa-angle-right {
+    display: none !important;
+}
+.middle
+{
+    display: none;
+}
+.badges img {
+    width: 37%;
+    margin-top: 13px;
+}
+.left-side {
+    width: 100% !important;
+    
+}
+
+.right-side {
+    float: right;
+    width: 100%;
+}
+
+.right-side{
+    padding-top: 30px;
+}
+
+.btn2{
+    padding-block: 20px;
+}
+.topr {
+    display: flex;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    align-items: start !important;
+    justify-content: left !important;
+}
+
+.h2 head{
+    
+    font-size: 20px;
+    padding-bottom: 30px;
+
+}
+.btn2{
+    margin-top: 20px;
+}
+} 
+
+
+
+/* tab css */
+
+@media screen and (min-width:481px) and (max-width:769px)
+{
+
+h1 {
+
+    font-size: 33px;
+}
+p{
+    font-size:22px;
+}
+.btn1 {
+    font-size: 12px;
+    width: 181px;
+   
+    
+}
+
+.card, .bottom {
+  
+    border-radius: 20px;
+}
+
+.topp {
+    border-radius: 20px 20px 0px 0px;
+    
+}
+
+.fa-angle-right, .fa-circle-chevron-left, .fa-circle-chevron-right, .fa-angle-left{
+    display: none !important;
+}
+
+
+.btn2{
+    margin-top: 20px;
+}
+
+.topl {
+    width: 23%;
+    
+}
+
+.nav{
+    display: none  !important;
+}
+
+.txt {
+    
+    line-height: 20px;
+   
+}
+.topr {
+    width: 48% !important;
+}
+.social-icons span {
+    
+    width: 26px !important;
+    
+}
+
+.image {
+  
+    padding-inline: 20px;
+    
+}
+
+.h1{
+    padding-inline: 20px;
+}
+ .topr {
+    display: flex;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    align-items: start !important;
+    justify-content: left !important;
+}
+
+/* 
+.fa-solid,.fa-circle-chevron
+{
+    display: none !important;
+} */
+
+.topr {
+    width: 100% !important;
+   padding-right: 35px;
+   
+}
+.card-body {
+    padding: 15px 10px;
+}
+
+.map {
+    top: 15px;
+    left: 280px;
+}
+
+/* .fa-solid fa-star{
+    display: flex;
+} */
+.topl {
+    width: 39% !important;
+    display: flex;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    align-items: center;
+    justify-content: center;
+}
+}
+
+
+
+
